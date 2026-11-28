@@ -300,6 +300,12 @@ Claude tells you how many were new versus reused. In Claude Code, typing
 `/sat-practice-builder` suggests the arguments it takes (lesson, difficulty,
 count) as you type.
 
+SAT sets are saved under `SAT-Practice-Q-And-A/<YYYY-MM-DD>/` (one subfolder
+per day, reused if it already exists) with names like
+`SAT_Practice_L49_Easy_30Q_2026-11-25_V1.pdf` — lesson scope, difficulty,
+question count, date, and a version number that goes up for each repeat
+the same day.
+
 Full details, including the catalog format and output file names, are in
 the [plugin README](plugins/study-problem-sets/README.md).
 

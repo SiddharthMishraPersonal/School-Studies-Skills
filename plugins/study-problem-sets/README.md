@@ -199,8 +199,12 @@ represents, not just the right answer.
 | Screenshot solutions | `adhoc-solutions/` | `Lesson<N>_Solutions_<YYYY-MM-DD>.pdf` |
 | Graded report | `Graded YYYY-MM-DD/` | `Lesson<N>_Graded_<YYYY-MM-DD>.pdf` |
 | Scan copy | `Graded YYYY-MM-DD/` | `Lesson<N>_Scan_<YYYY-MM-DD>.<ext>` |
-| SAT practice set | `SAT Practice YYYY-MM-DD/` | `SAT_Practice_<scope>_<YYYY-MM-DD>.pdf` |
+| SAT practice set | `SAT-Practice-Q-And-A/YYYY-MM-DD/` | `SAT_Practice_<Lesson>_<Difficulty>_<Q>Q_<YYYY-MM-DD>_V<n>.pdf` |
 
 These are the usual locations; you can pick another folder, or a ZIP of
 everything generated, instead. Files are never overwritten; a repeat gets
-`_01`, `_02`, and so on.
+`_01`, `_02`, and so on. SAT practice sets instead always end in a version
+number (`_V1`, `_V2`, ...), for example
+`SAT-Practice-Q-And-A/2026-11-25/SAT_Practice_L49_Easy_30Q_2026-11-25_V1.pdf`;
+the `SAT-Practice-Q-And-A` folder and each day's subfolder are reused when
+they already exist.

@@ -135,7 +135,7 @@ Each `sat_sets` entry:
   "difficulty_mix": {"easy": 7, "medium": 8, "hard": 7},
   "solutions": true,
   "delivery": "saved",
-  "file": "/full/path/to/SAT_Practice_L1-49_2026-11-25.pdf",
+  "file": "/full/path/to/SAT-Practice-Q-And-A/2026-11-25/SAT_Practice_L1-49_Mixed_22Q_2026-11-25_V1.pdf",
   "question_pages": "1-4",
   "solution_pages": "5-9",
   "questions": [
@@ -179,7 +179,9 @@ active (whether it gets *printed* depends on how many guides are active —
 see A2).
 
 **Earlier sets not in the catalog:** if SAT practice PDFs exist in
-`<base>/SAT Practice */` (or the chosen output folder) but are missing from
+`<base>/SAT-Practice-Q-And-A/*/` (or the same structure under the chosen
+output folder, or the older `<base>/SAT Practice */` folders from before
+4.1.0) but are missing from
 `sat_sets`, extract their question and choice text (for example with
 `pdftotext` or `pypdf`) and add entries for them before generating new
 questions, so reuse and difficulty-mix history stay accurate.
@@ -204,9 +206,10 @@ Do not start building until every answer is known.
 files somewhere, and never silently use a generic "outputs" area your
 environment offers by default. Offer:
 
-1. **The usual folder** (`<base>/SAT Practice YYYY-MM-DD/`, only when there
-   is a base folder).
-2. **Another folder on my computer** (the user gives the path).
+1. **The usual folder** (`<base>/SAT-Practice-Q-And-A/YYYY-MM-DD/`, only
+   when there is a base folder).
+2. **Another folder on my computer** (the user gives the path; the same
+   `SAT-Practice-Q-And-A/YYYY-MM-DD/` structure is created inside it).
 3. **A ZIP file with everything this generates** (the PDF plus the catalog
    as it stands after this request), handed over as a single download.
 
@@ -218,13 +221,14 @@ you give a real folder next time, or re-upload this ZIP's catalog file.* If
 the user says uniqueness matters, ask them for a real folder instead.
 
 **ZIP mode:** build the PDF and the updated catalog as files, package them
-into one `.zip` (for example `SAT_Practice_L1-49_2026-11-25.zip`), and hand
+into one `.zip` named like the PDF (for example
+`SAT_Practice_L1-49_Mixed_22Q_2026-11-25_V1.zip`), and hand
 it over through whatever download mechanism the environment has. If there's
 no way to hand over a download at all, say so and offer a temporary folder
 instead.
 
-**Files never overwrite:** if a name is taken, add `_01`, `_02`, ... before
-the extension.
+**Files never overwrite:** every file name ends in a version suffix
+`_V<n>` (see A2), and a taken name always gets the next version number.
 
 # A1: Build the questions
 
@@ -313,11 +317,27 @@ questions.
 
 # A2: Write the PDF
 
-- **File name:** `SAT_Practice_<scope-tag>_<YYYY-MM-DD>.pdf`, where
-  `<scope-tag>` is `L<lesson>`, `L<from>-<to>`, or `Full`, for example
-  `SAT_Practice_L1-49_2026-11-25.pdf` (plus `_01`, `_02`, ... if taken).
-- **Location:** as chosen in Shared step 5. For the usual folder, create
-  `<base>/SAT Practice YYYY-MM-DD/` if needed.
+- **Folder structure:** inside the parent folder chosen in Shared step 5
+  (the base folder for "the usual folder", or the path the user gave), all
+  SAT output goes in a folder named exactly `SAT-Practice-Q-And-A`, with
+  one subfolder per day named `YYYY-MM-DD` (today's date):
+  `<parent>/SAT-Practice-Q-And-A/YYYY-MM-DD/`. If `SAT-Practice-Q-And-A`
+  already exists, use it — never create a second one or a variant name. If
+  today's subfolder already exists, use it too, and give the new file the
+  next version number (below) instead of creating another folder.
+- **File name:**
+  `SAT_Practice_<Lesson>_<Difficulty>_<Total_Questions>Q_<YYYY-MM-DD>_V<Version>.pdf`,
+  for example `SAT_Practice_L49_Easy_30Q_2026-11-25_V1.pdf`, where:
+  - `<Lesson>` is the scope tag: `L<lesson>` for one lesson (`L49`),
+    `L<from>-<to>` for a range (`L1-49`), or `Full` for the whole course.
+  - `<Difficulty>` is `Easy`, `Medium`, `Hard`, or `Mixed`, capitalized.
+  - `<Total_Questions>` is the question count Q followed by `Q` (`30Q`).
+  - `<YYYY-MM-DD>` is today's date, the same as the day subfolder.
+  - `<Version>` starts at `1`. Before writing, look in today's subfolder
+    for files with the same name up to `_V` (same lesson, difficulty, count
+    and date) and use one more than the highest version found, so a second
+    identical request the same day becomes `..._V2.pdf`. Never overwrite
+    an existing file.
 - Letter size, PDF only. Real superscripts for exponents, not `^`.
 - **Footer on every page:** `Set <ID> · Page <p> of <total>`, plain black
   text at least 9 pt, centred at the bottom. **When more than one concept

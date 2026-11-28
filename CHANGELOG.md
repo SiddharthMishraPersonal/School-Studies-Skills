@@ -5,6 +5,24 @@ All notable changes to the skills in this repository, grouped by the
 [`plugins/study-problem-sets/.claude-plugin/plugin.json`](plugins/study-problem-sets/.claude-plugin/plugin.json)
 and [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)).
 
+## 4.1.0 — 2026-11-28
+
+- **`sat-practice-builder` output folders:** SAT sets now go in a
+  `SAT-Practice-Q-And-A/` folder with one subfolder per day
+  (`SAT-Practice-Q-And-A/YYYY-MM-DD/`), instead of `SAT Practice YYYY-MM-DD/`.
+  Both the main folder and the day's subfolder are reused when they already
+  exist. Applies to "the usual folder" and to "another folder" (created
+  inside the path given).
+- **New SAT file name format:**
+  `SAT_Practice_<Lesson>_<Difficulty>_<Total_Questions>Q_<YYYY-MM-DD>_V<Version>.pdf`,
+  for example `SAT_Practice_L49_Easy_30Q_2026-11-25_V1.pdf`. The version
+  starts at 1 and goes up for each file with the same lesson, difficulty,
+  count and date in that day's subfolder, replacing the old `_01`/`_02`
+  suffixes. ZIP downloads use the same name.
+- Earlier sets in the old `SAT Practice */` folders are still found when
+  backfilling the catalog.
+- Plugin bumped to 4.1.0 in `plugin.json`/`marketplace.json`.
+
 ## 4.0.0 — 2026-11-25
 
 **Breaking change:** concept guide files no longer need to be named exactly
